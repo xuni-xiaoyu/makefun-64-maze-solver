@@ -34,6 +34,7 @@ def solve(data):
         # Breadth-first search, layer by layer, over the padded flat grid.
         # Visited cells are turned into walls in place.
         grid[start] = 35
+        g = grid  # local binding: the inner loop indexes the grid constantly
         frontier = [start]
         dist = 0
         ans = -1
@@ -43,36 +44,36 @@ def solve(data):
             add = nxt.append
             for node in frontier:
                 n = node - 1
-                if grid[n] != 35:
+                if g[n] != 35:
                     if n == target:
                         ans = dist
                         frontier = None
                         break
-                    grid[n] = 35
+                    g[n] = 35
                     add(n)
                 n = node + 1
-                if grid[n] != 35:
+                if g[n] != 35:
                     if n == target:
                         ans = dist
                         frontier = None
                         break
-                    grid[n] = 35
+                    g[n] = 35
                     add(n)
                 n = node - w
-                if grid[n] != 35:
+                if g[n] != 35:
                     if n == target:
                         ans = dist
                         frontier = None
                         break
-                    grid[n] = 35
+                    g[n] = 35
                     add(n)
                 n = node + w
-                if grid[n] != 35:
+                if g[n] != 35:
                     if n == target:
                         ans = dist
                         frontier = None
                         break
-                    grid[n] = 35
+                    g[n] = 35
                     add(n)
             else:
                 frontier = nxt
